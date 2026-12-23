@@ -16,6 +16,14 @@ type Experience = {
 
 const EXPERIENCES: Experience[] = [
   {
+    company: "Google",
+    companyLogo: "/experiences/google/google.png",
+    role: "Software Engineer L3",
+    period: "Jul 2026 – Present",
+    summary: "Learning about Google Ads and maintaining our data pipelines!",
+    highlights: [],
+  },
+  {
     company: "AWS",
     companyLogo: "/experiences/amazon/amazon.png",
     role: "Software Engineer Intern",
@@ -169,13 +177,15 @@ function ExperienceCard({
         <Typography variant="body-sm" className="text-[#46688d]/80">
           {experience.summary}
         </Typography>
-        <ul className="grid gap-2 pl-5 text-[#46688d] marker:text-[#2f4f7f] list-disc">
-          {experience.highlights.map((h, i) => (
-            <li key={i} className="transition-colors">
-              {h}
-            </li>
-          ))}
-        </ul>
+        {experience.highlights.length > 0 && (
+          <ul className="grid gap-2 pl-5 text-[#46688d] marker:text-[#2f4f7f] list-disc">
+            {experience.highlights.map((h, i) => (
+              <li key={i} className="transition-colors">
+                {h}
+              </li>
+            ))}
+          </ul>
+        )}
       </CardContent>
     </Card>
   );
